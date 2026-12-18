@@ -41,8 +41,10 @@ import Control.Exception (SomeException, evaluate, try)
 -------------------------------------------------------------------------------
 
 -- TODO: write the most general type signature here
-
-insert = undefined
+insert :: (Ord a) => a -> [a] -> [a]
+insert x [] = [x]
+insert x (y:ys) = if x <= y then x:y:ys
+                  else y : insert x ys
 
 
 -------------------------------------------------------------------------------
@@ -57,8 +59,9 @@ insert = undefined
 -------------------------------------------------------------------------------
 
 -- TODO: write the type signature here
-
-safeDiv = undefined
+safeDiv :: Int -> Int -> Maybe Int
+safeDiv _ 0 = Nothing
+safeDiv x y = Just (div x y)
 
 
 -------------------------------------------------------------------------------
@@ -73,8 +76,8 @@ safeDiv = undefined
 -------------------------------------------------------------------------------
 
 -- TODO: write the most general type signature here
-
-isort = undefined
+isort :: Ord a => [a] -> [a]
+isort = foldr insert []
 
 
 -------------------------------------------------------------------------------
@@ -89,7 +92,8 @@ isort = undefined
 -------------------------------------------------------------------------------
 
 safeAverage :: [Int] -> Maybe Int
-safeAverage = undefined
+safeAverage [] = Nothing
+safeAverage xs = safeDiv (sum xs) (length xs)
 
 
 -------------------------------------------------------------------------------
@@ -104,7 +108,8 @@ safeAverage = undefined
 -------------------------------------------------------------------------------
 
 showDiv :: Int -> Int -> Maybe String
-showDiv = undefined
+showDiv _ 0 = Nothing
+showDiv x y = fmap show (safeDiv x y)
 
 
 -------------------------------------------------------------------------------

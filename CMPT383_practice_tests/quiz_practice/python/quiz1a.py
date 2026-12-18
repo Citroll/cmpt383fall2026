@@ -28,7 +28,7 @@ How to use:
 #   [(0, 0, 0, 0), (0, 0, 0, 1), ...]
 # ---------------------------------------------------------------------------
 
-Q1 = None   # TODO: replace None with your list comprehension
+Q1 = [(a,b,c,d) for a in [0,1] for b in [0,1] for c in [0,1] for d in [0,1]]
 
 
 # ---------------------------------------------------------------------------
@@ -44,7 +44,7 @@ Q1 = None   # TODO: replace None with your list comprehension
 # ---------------------------------------------------------------------------
 
 def transpose(matrix):
-    raise NotImplementedError  # TODO
+    return [list(a) for a in zip(*matrix)]
 
 
 # ---------------------------------------------------------------------------
@@ -70,7 +70,18 @@ def transpose(matrix):
 
 class EnumerateRev:
     def __init__(self, lst):
-        raise NotImplementedError  # TODO
+        self.lst = lst
+        self.index = len(lst)-1
+    
+    def __iter__(self):
+        return self
+    
+    def __next__(self):
+        if self.index < 0:
+            raise StopIteration
+        i = self.index
+        self.index -= 1
+        return (self.lst[i], i)
 
 
 # ---------------------------------------------------------------------------
@@ -91,7 +102,11 @@ class EnumerateRev:
 # ---------------------------------------------------------------------------
 
 def enumerate_rev(lst):
-    raise NotImplementedError  # TODO
+    index = len(lst) -1
+    
+    while (index >= 0):
+        yield (lst[index], index)
+        index -= 1
 
 
 # ---------------------------------------------------------------------------
@@ -108,7 +123,12 @@ def enumerate_rev(lst):
 # ---------------------------------------------------------------------------
 
 def make_counter(start, step):
-    raise NotImplementedError  # TODO
+    count = start - step
+    def counter():
+        nonlocal count
+        count += step
+        return count
+    return counter
 
 
 # ---------------------------------------------------------------------------

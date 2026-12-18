@@ -41,8 +41,11 @@ import Control.Exception (SomeException, evaluate, try)
 -------------------------------------------------------------------------------
 
 -- TODO: write the most general type signature here
-
-delete = undefined
+delete :: Eq a => a -> [a] -> [a]
+delete _ [] = []
+delete x (y:ys)
+  | x == y  = ys
+  | otherwise = y : delete x ys
 
 
 -------------------------------------------------------------------------------
@@ -57,8 +60,10 @@ delete = undefined
 -------------------------------------------------------------------------------
 
 -- TODO: write the most general type signature here
-
-safeLast = undefined
+safeLast :: [a] -> Maybe a
+safeLast [] = Nothing
+safeLast [x] = Just x
+safeLast (x:xs) = safeLast xs
 
 
 -------------------------------------------------------------------------------
@@ -73,8 +78,12 @@ safeLast = undefined
 -------------------------------------------------------------------------------
 
 -- TODO: write the most general type signature here
-
-merge = undefined
+merge :: Ord a => [a] -> [a] -> [a]
+merge xs [] = xs
+merge [] xs = xs
+merge (x:xs) (y:ys)
+  | x <= y  = x : merge xs (y:ys)
+  | otherwise   = y : merge (x:xs) ys
 
 
 -------------------------------------------------------------------------------

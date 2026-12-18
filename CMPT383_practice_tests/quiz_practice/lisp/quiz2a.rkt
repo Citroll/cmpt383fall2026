@@ -77,7 +77,10 @@
 ;;   (snoc '(t) '(t))         => '(t (t))
 ;;
 (define (snoc x lst)
-  'todo)
+  (cond [(empty? lst) (list x)]
+        [else (cons (first lst) (snoc x (rest lst)))]
+        )
+  )
 
 
 ;;
@@ -93,7 +96,11 @@
 ;;   (take 0 '(x y))       => '()
 ;;
 (define (take n lst)
-  'todo)
+  (cond [(<= n 0) '()]
+        [(empty? lst) '()]
+        [(cons (first lst) (take (- n 1) (rest lst)))]
+        )
+  )
 
 
 ;;
@@ -110,7 +117,12 @@
 ;;   (my-filter even? '(1 2 3 4 6))   => '(2 4 6)
 ;;
 (define (my-filter pred? L)
-  'todo)
+  (foldr (lambda (next acc)
+           (cond [(pred? next) (cons next acc)]
+                 [else acc])
+           )
+         '() L)
+  )
 
 
 ;;
@@ -122,7 +134,8 @@
 ;;   ((comp3 first rest rest) '(a b c d))   => 'c
 ;;
 (define (comp3 f g h)
-  'todo)
+  (lambda (x) (f (g (h x))))
+  )
 
 
 ;;
@@ -134,7 +147,11 @@
 ;;   (((curry3 list) 1) 2) 3)   => '(1 2 3)
 ;;
 (define (curry3 f)
-  'todo)
+  (lambda (x)
+    (lambda(y)
+      (lambda (z)
+        (f x y z))))
+  )
 
 
 ;;
@@ -145,7 +162,7 @@
 ;;
 ;;   ((((c-comp3 first) rest) rest) '(a b c d))   => 'c
 ;;
-(define c-comp3 'todo)
+(define c-comp3 (curry3 comp3))
 
 
 ;;
@@ -161,7 +178,10 @@
 ;;   (almost-last '(a b c d))   => 'c
 ;;
 (define (almost-last lst)
-  'todo)
+  (cond [(empty? lst) '()]
+        [(empty? (rest lst)) '()]
+        [(
+  )
 
 
 ;;
