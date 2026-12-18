@@ -19,8 +19,8 @@ import time
 # COMPREHENSION is in Python. How is it related to mathematical set notation?
 #
 # Your answer:
-#
-#
+# List comprehension is a one line way of putting a set on values into a list. Its a faster way to compute
+# than a for loop.
 # =============================================================================
 
 
@@ -32,41 +32,41 @@ import time
 
 # (a) A list of all the numbers from 1 to 100 that are multiples of 5,
 #     e.g. [5, 10, 15, ...].
-q2a = None  # TODO
+q2a = [x for x in range(1, 101) if x % 5 == 0]
 
 # (b) Remove from a given list all the strings of even length.
 def q2b(lst):
-    pass  # TODO
+    return [x for x in lst if len(x) % 2 != 0]
 
 # (c) Remove from a given list all the 0s, ADD 1 to all negative numbers, and
 #     SUBTRACT 1 from all positive numbers.
 #     e.g. [0, 2, -2, 0, -3] becomes [1, -1, -2].
 def q2c(lst):
-    pass  # TODO
+    return [x+1 if x < 0 else x-1 for x in lst if x != 0]
 
 # (d) A list of all 4-bit tuples,
 #     e.g. [(0,0,0,0), (0,0,0,1), (0,0,1,0), ...].
-q2d = None  # TODO
+q2d = [(a,b,c,d) for a in [0,1] for b in [0,1] for c in [0,1] for d in [0,1]]
 
 # (e) Given three lists, generate all 3-tuples (a, b, c) where a is from the
 #     first list, b from the second, c from the third, and a, b, and c are
 #     all different.
 def q2e(L1, L2, L3):
-    pass  # TODO
+    return [(a,b,c) for a in L1 for b in L2 for c in L3]
 
 # (f) A list of all integer solutions to a^2 + b^2 = c^2, where a, b, c are
 #     integers between 1 and 100 and a < b < c. Write each solution as a
 #     tuple (a, b, c). The list starts and ends with:
 #     [(3, 4, 5), (5, 12, 13), (6, 8, 10), ..., (60, 80, 100), (65, 72, 97)]
-q2f = None  # TODO
+q2f = [(a,b,c) for a in range(1,101) for b in range(1,101) for c in range(1,101) if a < b < c if (a*a + b*b == c*c)]
 
-# Try:
-# print(q2a[:3], len(q2a))                       # [5, 10, 15] 20
-# print(q2b(['a', 'bb', 'ccc', 'dddd']))         # ['a', 'ccc']
-# print(q2c([0, 2, -2, 0, -3]))                  # [1, -1, -2]
-# print(q2d[:3], len(q2d))                       # [(0,0,0,0), (0,0,0,1), (0,0,1,0)] 16
-# print(q2e([1, 2], [2, 3], [1, 3]))
-# print(q2f[:3], q2f[-2:])
+'''
+print(q2a[:3], len(q2a))                       # [5, 10, 15] 20
+print(q2b(['a', 'bb', 'ccc', 'dddd']))         # ['a', 'ccc']
+print(q2c([0, 2, -2, 0, -3]))                  # [1, -1, -2]
+print(q2d[:3], len(q2d))                       # [(0,0,0,0), (0,0,0,1), (0,0,1,0)] 16
+print(q2e([1, 2], [2, 3], [1, 3]))
+print(q2f[:3], q2f[-2:])'''
 
 
 # =============================================================================
@@ -75,8 +75,8 @@ q2f = None  # TODO
 # In Python, what is the WALRUS OPERATOR? What is it used for? Give an
 # example.
 #
-# Your answer:
-#
+# Your answer: The walrus operator stores the value from a function call during declaration.
+# score := getscore(n) would store the result of getscore(n) into score
 #
 # =============================================================================
 
@@ -88,20 +88,22 @@ q2f = None  # TODO
 # (a) Write my_zip2(A, B) that takes two lists, A and B, of the same size. It
 #     returns a list of tuples just like zip.
 def my_zip2(A, B):
-    pass  # TODO
+    return [(A[i], B[i]) for i in range(len(A))]
 
 # (b) Using my_zip2 and sum, show how to calculate the DOT PRODUCT of two
 #     lists of numbers. Assume the lists are non-empty, only contain numbers,
 #     and have the same length.
 #     e.g. the dot product of [1, 2, 3] and [4, 5, 6] is 1*4 + 2*5 + 3*6 = 32.
 def dot_product(A, B):
-    pass  # TODO
+    return sum([(a*b) for a, b in my_zip2(A,B)])
 
 # (c) Write my_zip(L1, L2, ..., Ln) that takes n >= 2 lists (all the same
 #     size) and returns a list of tuples just like zip. If n is less than 2,
 #     raise a ValueError.
 def my_zip(*lists):
-    pass  # TODO
+    if len(lists[0]) < 2: raise ValueError
+    
+    return [tuple(x[i] for x in lists) for i in range(len(lists[0]))]
 
 # (d) Using my_zip, write add_lists(L1, L2, ..., Ln) that adds lists L1 to Ln
 #     element-wise. You can assume they are all the same size (and
@@ -111,9 +113,9 @@ def add_lists(*lists):
     pass  # TODO
 
 # Try:
-# print(my_zip2([1, 2, 3], 'abc'))               # [(1, 'a'), (2, 'b'), (3, 'c')]
-# print(dot_product([1, 2, 3], [4, 5, 6]))       # 32
-# print(my_zip([1, 2], [3, 4], [5, 6]))          # [(1, 3, 5), (2, 4, 6)]
+print(my_zip2([1, 2, 3], 'abc'))               # [(1, 'a'), (2, 'b'), (3, 'c')]
+print(dot_product([1, 2, 3], [4, 5, 6]))       # 32
+print(my_zip([1, 2], [3, 4], [5, 6]))          # [(1, 3, 5), (2, 4, 6)]
 # print(add_lists([1, 2, 3], [4, 5, 6], [1, 1, 1]))   # [6, 8, 10]
 
 
